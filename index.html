@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fff8f2">
+<title>Cupid's Little Love Letter ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Quicksand:wght@400;500;600;700&family=Press+Start+2P&family=Sacramento&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script defer src="script.js"></script>
+</head>
+<body>
+<canvas id="effects" aria-hidden="true"></canvas>
+<div class="brand"><span>♡</span> a little love story</div>
+<button id="musicToggle" class="music" aria-label="Play music" title="Play music" aria-pressed="false"><span>♫</span><i></i></button>
+<audio id="music" preload="none" loop></audio>
+<main id="experience">
+<section id="game" class="scene game" aria-label="Cupid's arrow game">
+ <div class="game-top"><span class="eyebrow">A LITTLE SURPRISE FOR YOU</span><span class="chapter">01 / 04</span></div>
+ <div id="target" class="envelope-target">
+  <div class="envelope-art">
+   <svg viewBox="0 0 300 210" role="img" aria-label="Pink envelope with heart seal">
+    <defs><linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffaf5"/><stop offset="1" stop-color="#ffe9df"/></linearGradient><linearGradient id="flap" x2="0" y2="1"><stop stop-color="#f5b9c8"/><stop offset="1" stop-color="#e89aa8"/></linearGradient></defs>
+    <rect x="15" y="42" width="270" height="157" rx="10" fill="#b46570" opacity=".12"/>
+    <rect x="15" y="28" width="270" height="157" rx="10" fill="url(#paper)" stroke="#d88991" stroke-width="4"/>
+    <g class="letter-peek"><rect x="47" y="39" width="206" height="125" rx="6" fill="#fffaf6" stroke="#efc3c8" stroke-width="2"/><path d="M76 75h148M76 91h120M76 107h140" stroke="#eab6bc" stroke-width="3" stroke-linecap="round"/><text x="150" y="65" text-anchor="middle" fill="#e94b64" font-size="20">♥</text></g>
+    <path d="M17 89 150 181 283 89V177Q283 184 275 184H25Q17 184 17 177Z" fill="#fff5eb" stroke="#e1a0a4" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M17 29H283L150 127Z" class="envelope-flap" fill="url(#flap)" stroke="#d88991" stroke-width="3" stroke-linejoin="round"/>
+    <g class="seal"><path d="M150 132C140 121 124 113 128 100C131 90 144 89 150 98C156 89 169 90 172 100C176 113 160 121 150 132Z" fill="#e94b64"/><path d="M134 102q2-6 8-5" fill="none" stroke="#ffb4be" stroke-width="3" stroke-linecap="round"/></g>
+   </svg>
+  </div>
+  <h1 id="welcome">♥ Can you be mine?  ♥</h1><p class="target-sub">lets be together forever and everrrrr</p>
+ </div>
+ <canvas id="gameCanvas" aria-hidden="true"></canvas>
+ <button id="aimKey" class="keyboard-aim" aria-label="Aim at the envelope">♡ Aim for me</button>
+ <div class="game-bottom"><div class="shot-meter"><span>♥</span><div><i id="shotProgress"></i></div><small id="shotLabel">READY</small></div><p>Move to aim Cupid's arrow ♡</p><small>Touch & drag on mobile · An arrow is released every 2 seconds!</small></div>
+</section>
+<section id="question" class="scene modal-scene" hidden aria-label="A little question">
+ <div class="retro" id="retro">
+  <header class="titlebar"><span>LOVE.EXE ♡</span><span class="window-icons" aria-hidden="true"><b>–</b><b>□</b><b>×</b></span></header>
+  <div class="heart-strip">♥ · ♥ · ♥</div>
+  <div class="retro-content">
+   <div class="retro-kicker" id="retroKicker">A LITTLE QUESTION FOR YOU</div>
+   <h2 id="questionText">Do you want to be my girlfriend? ♡</h2>
+   <div id="cat" class="cat" aria-label="Cute pixel-art black cat holding a red heart"></div>
+   <p id="response" class="response" aria-live="polite"></p>
+   <div id="choices" class="choices"><button id="yes" class="pixel-button yes">YES ♡</button><button id="no" class="pixel-button no">NO</button></div>
+   <div id="celebrationText" hidden><strong>I LOVE YOU ♡</strong><p>I love you so much baby!</p></div>
+  </div>
+ </div>
+ <span class="modal-caption">please my honeybunchsugarplumputobumbongicingsaibabawngcupcakeko</span>
+</section>
+<section id="final" class="scene final-scene" hidden aria-label="Your love letter">
+ <article class="love-card" id="loveCard">
+  <header class="love-header"><div><span class="eyebrow">A LITTLE PIECE OF MY HEART</span><h2>For you, my baby<span> ♡</span></h2></div><span class="letter-stamp">♥<small>WITH LOVE</small></span></header>
+  <div class="love-grid">
+   <div class="letter-column"><div class="letter-paper"><div class="paper-top"><span>TO MY FAVORITE PERSON</span><span>♡</span></div><div class="letter-scroll" id="letterScroll" tabindex="0" aria-label="Love letter"><div id="letterText"></div><span id="cursor" class="cursor" aria-hidden="true"></span><div id="signature" hidden>Sincerely yours,<br><span id="signedName"></span></div></div><button id="skipTyping" class="text-button">Read Full Letter ♡</button></div></div>
+   <div class="gallery-column"><span class="eyebrow">LITTLE THINGS THAT REMIND ME OF US</span><div id="gallery" class="gallery" tabindex="0" aria-label="Rotating photo gallery. Use left and right arrow keys to rotate."><div id="ring" class="ring"></div></div><div class="gallery-controls"><button id="prevPhoto" aria-label="Previous picture">‹</button><button id="pauseGallery" aria-label="Pause gallery">Ⅱ</button><button id="nextPhoto" aria-label="Next picture">›</button></div><p class="gallery-note">i love you so much my forever duo</p></div>
+  </div>
+  <footer class="love-footer"><span>made with love, only for you wei.</span><div><button id="hug" class="pill" hidden>Press me ♡</button><button id="replay" class="text-button">Relive Our Little Moment ↻</button></div></footer>
+ </article>
+</section>
+</main>
+<dialog id="lightbox" class="lightbox"><button class="close-dialog" aria-label="Close photo">×</button><img id="largePhoto" alt="A sweet picture from our gallery"></dialog>
+<dialog id="hugDialog" class="hug-dialog"><button class="close-dialog" aria-label="Close hug">×</button><img src="assets/images/catflower.jpg"><h2>Flowers for you Pretty Miss♡</h2><p>If I could be anywhere right now, I'd choose to be beside you.</p><p>kiss me if na read mo buo i deserve that:pp</p></dialog>
+<div id="notice" role="status" class="notice" hidden></div>
+</body>
+</html>
